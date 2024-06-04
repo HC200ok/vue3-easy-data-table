@@ -53,7 +53,7 @@ export default function useHeaders(
     return null;
   };
 
-  const clientSortOptions = ref<ClientSortOptions | null>(generateClientSortOptions(sortBy.value, sortType.value));
+  const clientSortOptions = computed((): ClientSortOptions | null => generateClientSortOptions(sortBy.value, sortType.value));
 
   // headers for render (integrating sortType,z checkbox...)
   const headersForRender = computed((): HeaderForRender[] => {
@@ -148,22 +148,21 @@ export default function useHeaders(
       const index = clientSortOptions.value.sortBy.indexOf(newSortBy);
       if (index === -1) {
         if (newSortType !== null) {
-          clientSortOptions.value.sortBy.push(newSortBy);
-          clientSortOptions.value.sortDesc.push(newSortType === 'desc');
+          sortBy.value.push(newSortBy);
+          sortType.value.push(newSortType);
         }
       } else if (newSortType === null) {
-        clientSortOptions.value.sortDesc.splice(index, 1);
-        clientSortOptions.value.sortBy.splice(index, 1);
+        sortType.value.splice(index, 1);
+        sortBy.value.splice(index, 1);
       } else {
-        clientSortOptions.value.sortDesc[index] = newSortType === 'desc';
+        sortType.value[index] = newSortType ;
       }
     } else if (newSortType === null) {
-      clientSortOptions.value = null;
+        sortBy.value = '';
+        sortType.value = '';
     } else {
-      clientSortOptions.value = {
-        sortBy: newSortBy,
-        sortDesc: newSortType === 'desc',
-      };
+        sortBy.value = newSortBy,
+        sortType.value = newSortType ;
     }
     emits('updateSort', {
       sortType: newSortType,

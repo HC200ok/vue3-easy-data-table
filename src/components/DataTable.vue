@@ -362,8 +362,8 @@ const {
   serverItemsLength,
   serverOptions,
   showIndex,
-  sortBy,
-  sortType,
+  _sortBy,
+  _sortType,
   tableHeight,
   tableMinHeight,
   themeColor,
@@ -371,6 +371,9 @@ const {
   showIndexSymbol,
   preventContextMenuRow
 } = toRefs(props);
+
+const sortBy = ref(props.sortBy);
+const sortType = ref(props.sortType);
 
 // style related computed variables
 const tableHeightPx = computed(() => (tableHeight.value ? `${tableHeight.value}px` : null));
