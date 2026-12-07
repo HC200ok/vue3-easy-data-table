@@ -44,10 +44,12 @@ export default function usePagination(
 
   const updatePage = (page: number) => {
     if (loading.value) return;
+    if (!Number.isFinite(page)) return;
+    const targetPage = Math.min(Math.max(1, Math.trunc(page)), Math.max(1, maxPaginationNumber.value));
     if (isServerSideMode.value) {
-      updateServerOptionsPage(page);
+      updateServerOptionsPage(targetPage);
     } else {
-      currentPaginationNumber.value = page;
+      currentPaginationNumber.value = targetPage;
     }
   };
 
