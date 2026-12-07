@@ -10,6 +10,7 @@ export default defineConfig({
       entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'vue3-easy-data-table',
       fileName: (format) => `vue3-easy-data-table.${format}.js`,
+      cssFileName: 'style',
     },
     rollupOptions: {
       external: ['vue'],
